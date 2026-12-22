@@ -1,0 +1,5 @@
+
+User-agent: *
+Allow: /
+
+Sitemap: https://ayushthakur07860.github.io/Tool-Mitra/sitemap.xml
