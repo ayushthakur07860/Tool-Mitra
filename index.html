@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="ToolMitra offers free online tools for creators: title ideas, descriptions, hashtags, bios, captions, tags and text utilities.">
+<title>ToolMitra — Free Creator Tools</title>
+<style>
+:root{--bg:#f6f8fc;--ink:#172033;--muted:#64748b;--brand:#5b5ce2;--line:#e5eaf3;--card:#fff}
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:linear-gradient(120deg,#24256e,#6668f0);color:white;padding:22px max(20px,calc((100% - 1080px)/2))}
+nav{display:flex;align-items:center;justify-content:space-between;gap:16px}.logo{font-size:25px;font-weight:850;letter-spacing:-1px}.logo span{color:#b8f2df}.pill{border:1px solid #ffffff66;border-radius:99px;padding:6px 12px;font-size:12px}
+.hero{max-width:1080px;margin:0 auto;padding:50px 20px 42px;text-align:center}.hero h1{font-size:clamp(32px,6vw,52px);line-height:1.08;margin:0 0 14px;letter-spacing:-1.7px}.hero p{color:#e0e5ff;max-width:650px;margin:0 auto 24px}
+main{max-width:1080px;margin:0 auto;padding:28px 20px 60px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:16px}.section-head h2{margin:0;font-size:24px}.section-head small{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(225px,1fr));gap:14px}.tool{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:19px;text-align:left;cursor:pointer;transition:.18s;box-shadow:0 4px 16px #1d2b4a08}.tool:hover{transform:translateY(-3px);border-color:#b9bbff;box-shadow:0 12px 28px #25266b12}.emoji{font-size:25px}.tool h3{margin:9px 0 4px;font-size:17px}.tool p{margin:0;color:var(--muted);font-size:13px}
+.workspace{display:none;margin-top:25px;background:white;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 8px 28px #1d2b4a0a}.workspace.show{display:block}.workspace h2{margin:0 0 4px}.hint{color:var(--muted);font-size:13px;margin:0 0 17px}label{display:block;font-size:13px;font-weight:700;margin:12px 0 6px}input,textarea,select{width:100%;border:1px solid #d8deea;border-radius:10px;padding:12px;font:inherit;background:#fff;color:var(--ink)}textarea{min-height:105px;resize:vertical}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}.btn{border:0;border-radius:10px;padding:11px 16px;background:var(--brand);color:#fff;font-weight:700;cursor:pointer}.btn.secondary{background:#eef0ff;color:#3839a4}.output{margin-top:16px;white-space:pre-wrap;background:#f7f8ff;border:1px solid #e4e6ff;border-radius:12px;padding:15px;min-height:55px}
+footer{text-align:center;color:var(--muted);padding:26px 20px;border-top:1px solid var(--line);font-size:13px}
+@media(max-width:600px){.hero{padding-top:38px}.section-head{align-items:start;flex-direction:column}.workspace{padding:16px}}
+</style></head>
+<body>
+<header><nav><div class="logo">Tool<span>Mitra</span></div><div class="pill">100% free to start</div></nav>
+<div class="hero"><h1>Small tools. Big possibilities.</h1><p>Free, simple tools to help creators write better titles, captions, bios and more. No sign-up required.</p></div></header>
+<main>
+<div class="section-head"><h2>Explore free tools</h2><small>Choose a tool to get started</small></div>
+<div class="grid">
+<button class="tool" onclick="openTool('title')"><div class="emoji">🎬</div><h3>YouTube Title Ideas</h3><p>Get clickable title ideas for your next video.</p></button>
+<button class="tool" onclick="openTool('description')"><div class="emoji">📝</div><h3>Video Description</h3><p>Create a clean description with a call to action.</p></button>
+<button class="tool" onclick="openTool('hashtags')"><div class="emoji">#️⃣</div><h3>Hashtag Generator</h3><p>Build topic-based hashtags for social posts.</p></button>
+<button class="tool" onclick="openTool('bio')"><div class="emoji">✨</div><h3>Social Media Bio</h3><p>Write a short bio for your creator profile.</p></button>
+<button class="tool" onclick="openTool('caption')"><div class="emoji">📱</div><h3>Caption Ideas</h3><p>Draft captions for Facebook and Instagram.</p></button>
+<button class="tool" onclick="openTool('tags')"><div class="emoji">🏷️</div><h3>YouTube Tags</h3><p>Turn your topic into relevant search tags.</p></button>
+<button class="tool" onclick="openTool('counter')"><div class="emoji">🔢</div><h3>Word Counter</h3><p>Count words, characters and lines instantly.</p></button>
+<button class="tool" onclick="openTool('case')"><div class="emoji">🔠</div><h3>Text Case Converter</h3><p>Convert text to upper or lower case.</p></button>
+</div>
+<section class="workspace" id="workspace"><h2 id="toolTitle">Tool</h2><p class="hint" id="toolHint"></p><div id="fields"></div><div class="actions"><button class="btn" id="runBtn" onclick="runTool()">Generate</button><button class="btn secondary" onclick="clearTool()">Clear</button></div><div class="output" id="output" aria-live="polite">Your result will appear here.</div><div class="actions"><button class="btn secondary" onclick="copyOutput()">Copy result</button></div></section>
+</main>
+<footer>© 2026 ToolMitra · Free tools for creators · Built for the web</footer>
+<script>
+let active='';
+const configs={
+title:['YouTube Title Ideas','Enter your video topic and choose a tone.',['Topic','Tone']],
+description:['Video Description Generator','Create a starter description you can edit before publishing.',['Topic','Channel name']],
+hashtags:['Hashtag Generator','Enter a topic and platform.',['Topic','Platform']],
+bio:['Social Media Bio Generator','Add your niche and a few details.',['Name or brand','Niche']],
+caption:['Caption Ideas','Describe your post and select a style.',['Post topic','Style']],
+tags:['YouTube Tags Generator','Enter the main subject of your video.',['Video topic']],
+counter:['Word Counter','Paste text below to count it.',['Text']],
+case:['Text Case Converter','Paste text and choose a format.',['Text','Format']]
+};
+function openTool(id){active=id;const c=configs[id];document.getElementById('toolTitle').textContent=c[0];document.getElementById('toolHint').textContent=c[1];let html='';c[2].forEach((x,i)=>{html+=`<label>${x}</label>`;if(id==='counter'||(id==='case'&&i===0))html+=`<textarea id="f${i}" placeholder="Type or paste here..."></textarea>`;else if((id==='title'&&i===1)||(id==='hashtags'&&i===1)||(id==='caption'&&i===1)||(id==='case'&&i===1)){let opts=id==='title'?['Catchy','Curious','Emotional','Informative']:id==='hashtags'?['YouTube','Instagram','Facebook','TikTok']:id==='caption'?['Friendly','Emotional','Funny','Professional']:['UPPERCASE','lowercase','Title Case'];html+=`<select id="f${i}">${opts.map(v=>`<option>${v}</option>`).join('')}</select>`}else html+=`<input id="f${i}" placeholder="Enter ${x.toLowerCase()}...">`});document.getElementById('fields').innerHTML=html;document.getElementById('runBtn').textContent=id==='counter'||id==='case'?'Convert / Count':'Generate';document.getElementById('output').textContent='Your result will appear here.';document.getElementById('workspace').classList.add('show');document.getElementById('workspace').scrollIntoView({behavior:'smooth',block:'start'})}
+function val(i){return document.getElementById('f'+i)?.value.trim()||''}
+function runTool(){let a=val(0),b=val(1),out='';
+if(active==='title'){if(!a)return alert('Please enter a topic.');let p={Catchy:['You Need to See This: '+a,'The Truth About '+a,'This Changed Everything About '+a],Curious:['What Nobody Tells You About '+a,'I Tried '+a — Here’s What Happened','Is '+a+' Really Worth It?'],Emotional:['My Honest Story About '+a,'This One Moment Changed My View of '+a,'A Message for Everyone Who Loves '+a],Informative:[''+a+': A Complete Beginner’s Guide','How '+a+' Works — Explained Simply','5 Things to Know About '+a]};out=p[b].join('\\n')}
+if(active==='description'){if(!a)return alert('Please enter a topic.');out=`In this video, we explore ${a}. Watch till the end and share your thoughts in the comments!\\n\\n👍 If you found this video helpful, like, share and subscribe${b?' to '+b:''}.\\n\\n#${a.replace(/[^a-z0-9 ]/gi,'').trim().split(/\\s+/).join(' #')}`}
+if(active==='hashtags'){if(!a)return alert('Please enter a topic.');let words=a.toLowerCase().replace(/[^a-z0-9 ]/g,'').split(/\\s+/).filter(Boolean);out=[...new Set([...words.map(x=>'#'+x),'#'+(b||'socialmedia').toLowerCase(),'#contentcreator','#trending','#viralvideo','#newpost'])].join(' ')}
+if(active==='bio'){if(!a||!b)return alert('Please enter name and niche.');out=`✨ ${a}\\n🎯 ${b} creator\\n📍 Sharing ideas, stories & inspiration\\n🤝 Follow along for more!`}
+if(active==='caption'){if(!a)return alert('Please enter a post topic.');let p={Friendly:`A little moment about ${a} 😊 What do you think?`,Emotional:`Some moments stay with us forever. This one is about ${a}. ❤️`,Funny:`Came for the plan, stayed for the unexpected… ${a} 😂`,Professional:`Sharing a little about ${a}. Consistency, learning and growth — one step at a time.`};out=p[b]}
+if(active==='tags'){if(!a)return alert('Please enter a topic.');let words=a.toLowerCase().replace(/[^a-z0-9 ]/g,'').split(/\\s+/).filter(Boolean);out=[...new Set([...words,a.toLowerCase(),a.toLowerCase()+' video',a.toLowerCase()+' tips','how to '+a.toLowerCase(),' '+a.toLowerCase()+' tutorial','creator tips','youtube video'])].join(', ')}
+if(active==='counter'){let t=a;out=`Words: ${t.trim()?t.trim().split(/\\s+/).length:0}\\nCharacters (with spaces): ${t.length}\\nCharacters (without spaces): ${t.replace(/\\s/g,'').length}\\nLines: ${t? t.split(/\\r?\\n/).length:0}`}
+if(active==='case'){if(!a)return alert('Please enter text.');out=b==='UPPERCASE'?a.toUpperCase():b==='lowercase'?a.toLowerCase():a.toLowerCase().replace(/\\b\\w/g,x=>x.toUpperCase())}
+document.getElementById('output').textContent=out}
+function clearTool(){document.getElementById('fields').querySelectorAll('input,textarea').forEach(x=>x.value='');document.getElementById('output').textContent='Your result will appear here.'}
+function copyOutput(){let t=document.getElementById('output').textContent;if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>alert('Copied!'));else alert('Please select and copy the result.')}
+</script></body></html>
